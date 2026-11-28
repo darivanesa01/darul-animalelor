@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-customGreen: #5a7c4a;
+  --color-customBeige: #f8f5f1;
+  --font-sans: "Inter", sans-serif;
+}
