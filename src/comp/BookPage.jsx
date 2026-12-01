@@ -54,7 +54,15 @@ export default function BookPage({
   reviews = placeholderReviews,
 }) {
   const { lang } = useLang();
-const copy = BOOK_TRANSLATIONS[lang] ?? {};
+  const copy = BOOK_TRANSLATIONS[lang] ?? {};
+const hero = {
+  intro: 'Un ghid despre aromaterapie veterinară și legătura cu animalele care ne însoțesc.',
+  order: 'Comandă cartea',
+  contents: 'Vezi cuprinsul',
+  orderNote: 'Comenzi prin mesaj pe Facebook.',
+  story: 'Totul a început cu Leida',
+  ...copy.hero,
+};
 const bookTitle = copy.title ?? title;
 const reviewQuotes = reviews === placeholderReviews ? copy.quotes : undefined;
 
@@ -78,47 +86,78 @@ const pageDescription = copy.story && description === bookDescription ? (
 
   return (
     <main className="min-h-screen bg-white font-sans text-gray-900">
-      <header className="relative overflow-hidden bg-[#161D27] px-6 py-16 text-center text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-10 bg-[radial-gradient(#5C8D38_1px,transparent_1px)] [background-size:16px_16px]"
-        />
-        <div className="relative z-10 mx-auto max-w-3xl space-y-4">
-          <Link to="/" className="text-sm font-medium text-gray-400 transition hover:text-white">
-            {copy.back ?? '← Înapoi la Acasă'}
-          </Link>
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            {bookTitle}
-          </h1>
-          <p className="mx-auto max-w-xl text-base text-gray-300">
-            {copy.intro ?? 'Ghid practic de aromaterapie, conexiune și susținere holistică pentru oameni și animale.'}
-          </p>
-        </div>
-      </header>
+<header className="relative overflow-hidden bg-[#161D27] text-white">
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(#5C8D38_1px,transparent_1px)] [background-size:16px_16px]"
+  />
 
-      <section aria-labelledby="book-title" className="bg-customBeige">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-10 md:grid-cols-2 md:gap-12 md:py-16">
-          <img
-            src="/img/carte.png"
-            alt={copy.photoAlt ?? 'Diana Ungureanu cu si cartea ei.'}
-            width="900"
-            height="1125"
-            className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-3xl object-cover shadow-lg"
-          />
-          <div>
-            <h2 id="book-title" className="text-3xl font-bold tracking-tight md:text-4xl">
-              {bookTitle}
-            </h2>
-            <div className="mt-5 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:p-8">
-              <p className="whitespace-pre-line text-lg leading-relaxed text-gray-700">
-                <div className="whitespace-pre-line text-lg leading-relaxed text-gray-700">
-                    {pageDescription}
-                </div>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+  <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:py-20">
+    <div className="min-w-0">
+      <Link to="/" className="mb-5 inline-block text-sm font-medium text-gray-400 transition hover:text-white">
+        {copy.back ?? '← Înapoi la Acasă'}
+      </Link>
+
+      <p className="text-lg font-semibold text-customBeige sm:text-2xl">
+        Diana Ungureanu
+      </p>
+      <h1 className="mt-4 max-w-[11ch] text-[clamp(2.85rem,8vw,8rem)] leading-[0.95] font-extrabold tracking-[-0.06em] [overflow-wrap:anywhere]">
+        {bookTitle}
+      </h1>
+      <p className="mt-7 max-w-[35rem] text-xl leading-relaxed text-gray-300 sm:text-2xl lg:text-3xl">
+        {hero.intro}
+      </p>
+
+      <div className="mt-9 flex flex-wrap gap-3">
+        <a
+          href="#book-contact"
+          className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-customBeige px-5 py-3 font-semibold text-[#161D27] transition hover:bg-white sm:px-6 sm:py-4 sm:text-lg"
+        >
+          {hero.order}<span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="#book-contents"
+          className="inline-flex min-h-12 items-center gap-3 rounded-xl border border-gray-500 px-5 py-3 font-semibold text-white transition hover:bg-white/10 sm:px-6 sm:py-4 sm:text-lg"
+        >
+          {hero.contents}<span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <p className="mt-4 text-sm text-gray-300 sm:text-base">{hero.orderNote}</p>
+    </div>
+
+    <img
+      src="/img/carte.png"
+      alt={copy.photoAlt ?? 'Diana Ungureanu cu cartea ei'}
+      width="900"
+      height="1125"
+      className="aspect-[4/5] w-full max-w-[570px] justify-self-center rounded-[2rem] border border-white/15 object-cover lg:justify-self-end"
+    />
+  </div>
+</header>
+
+<section aria-labelledby="book-title" className="bg-customBeige">
+  <div className="mx-auto grid max-w-[1440px] items-start gap-8 px-6 py-12 sm:px-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14 lg:px-12 lg:py-16">
+    <div className="flex justify-center rounded-[2rem] bg-black/[0.04] p-6 sm:p-8">
+      <img
+        src="/img/coperta.jpg"
+        alt={copy.galleryAlt ?? 'Coperta cărții Darul animalelor'}
+        width="902"
+        height="1280"
+        className="h-auto w-full max-w-[270px] rounded-md shadow-lg"
+      />
+    </div>
+
+    <div>
+      <h2 id="book-title" className="text-3xl font-bold tracking-tight md:text-4xl">
+        {hero.story}
+      </h2>
+      <div className="mt-6 space-y-4 whitespace-pre-line text-lg leading-relaxed text-gray-700 lg:text-xl">
+        {pageDescription}
+      </div>
+    </div>
+  </div>
+</section>
 
       {visibleReviews.length > 0 && (
         <section aria-labelledby="book-reviews" className="mx-auto max-w-6xl px-6 py-12 md:py-16">
@@ -160,15 +199,19 @@ const pageDescription = copy.story && description === bookDescription ? (
 
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {bookPhotos.map(({ src, alt }) => (
-        <li key={src} className="overflow-hidden rounded-3xl bg-customBeige shadow-sm">
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
-          />
-        </li>
-      ))}
+  <li
+    key={src}
+    id={src === '/img/cuprins.jpg' ? 'book-contents' : undefined}
+    className="scroll-mt-6 overflow-hidden rounded-3xl bg-customBeige shadow-sm"
+  >
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="aspect-[4/3] w-full object-cover"
+    />
+  </li>
+))}
     </ul>
   </section>
 )}
