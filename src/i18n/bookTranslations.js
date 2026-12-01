@@ -1,5 +1,12 @@
 export const BOOK_TRANSLATIONS = {
   en: {
+    hero: {
+    intro: 'A guide to veterinary aromatherapy and the bond we share with the animals in our lives.',
+    order: 'Order the book',
+    contents: 'View the contents',
+    orderNote: 'For orders, send a message on Facebook.',
+    story: 'It all began with Leida',
+  },
     back: '← Back to Home',
     title: 'The Animals’ Gift',
     intro: 'A practical guide to aromatherapy, connection, and holistic support for people and animals.',
@@ -27,6 +34,13 @@ export const BOOK_TRANSLATIONS = {
     },
   },
   it: {
+    hero: {
+    intro: 'Una guida all’aromaterapia veterinaria e al legame con gli animali che ci accompagnano.',
+    order: 'Ordina il libro',
+    contents: 'Guarda l’indice',
+    orderNote: 'Per ordinare, scrivi un messaggio su Facebook.',
+    story: 'Tutto è iniziato con Leida',
+  },
     back: '← Torna alla Home',
     title: 'Il dono degli animali',
     intro: 'Una guida pratica all’aromaterapia, alla connessione e al sostegno olistico per persone e animali.',
