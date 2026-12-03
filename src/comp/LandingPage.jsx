@@ -197,7 +197,7 @@ const LandingPage = () => {
     <div className="font-sans text-gray-900">
       <section className="mx-auto w-full max-w-7xl px-4 py-6">
         <div className="relative overflow-hidden rounded-[28px] bg-[#2b1d12] text-white shadow-2xl md:rounded-[40px]">
-          <header className="relative z-20 bg-[#2b1d12] px-4 py-3 md:absolute md:inset-x-0 md:top-0 md:bg-gradient-to-b md:from-black/65 md:via-black/30 md:to-transparent md:px-8 md:py-5">
+          <header className="relative z-20 bg-[#2b1d12] px-4 py-3 md:absolute md:inset-x-0 md:top-0 md:bg-transparent md:bg-gradient-to-b md:from-black/75 md:via-black/65 md:to-transparent md:px-8 md:py-5">
             <div className="flex items-center gap-4">
               <Link to="/" aria-label="Darul Animalelor" className="shrink-0 rounded-2xl bg-white/95 px-3 py-1.5 shadow-md">
                 <img src="/img/logo.png" alt={ui.logoAlt} className="h-11 w-auto object-contain md:h-12" />
@@ -233,13 +233,38 @@ const LandingPage = () => {
             )}
           </header>
 
-          <img src="/img/banner.webp" alt={ui.heroAlt} className="block h-auto w-full" fetchPriority="high" />
+          <div className="relative isolate md:flex md:min-h-[25rem] md:items-center lg:min-h-[30rem]">
+  {/* The original banner has lettering on its left side. */}
+  <div className="relative aspect-[16/10] overflow-hidden md:absolute md:inset-0 md:aspect-auto">
+    <img
+      src="/img/banner.png"
+      alt={ui.heroAlt}
+      width={1916}
+      height={821}
+      className="absolute right-0 top-1/2 h-auto w-[185%] max-w-none -translate-y-1/2 md:inset-0 md:h-full md:w-full md:translate-y-0 md:object-cover md:object-[right_top]"
+      fetchPriority="high"
+    />
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 hidden bg-[linear-gradient(to_right,#2b1d12_46%,transparent_60%)] md:block"
+    />
+  </div>
 
-          <div className="px-4 pb-5 pt-4 md:absolute md:bottom-8 md:left-10 md:p-0">
-            <Link to="/ai-chat" className="inline-block rounded-full bg-customGreen px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#4a6a3b] md:text-base">
-              {ui.consult}
-            </Link>
-          </div>
+  <div className="relative px-4 pb-6 pt-5 md:w-1/2 md:px-10 md:pb-10 md:pt-28 lg:px-14">
+    <h1 className="text-[clamp(1.75rem,7vw,2.25rem)] font-bold leading-tight tracking-tight md:text-4xl lg:text-5xl">
+      {ui.heroTitle}
+    </h1>
+    <p className="mt-2 max-w-[36ch] text-base leading-relaxed md:text-lg lg:text-xl">
+      {ui.heroSubtitle}
+    </p>
+    <Link
+      to="/ai-chat"
+      className="mt-5 inline-block rounded-full bg-customGreen px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#4a6a3b] md:text-base"
+    >
+      {ui.consult}
+    </Link>
+  </div>
+</div>
         </div>
       </section>
 
