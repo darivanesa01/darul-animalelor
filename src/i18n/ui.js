@@ -1,5 +1,7 @@
 export const UI = {
   ro: {
+    heroTitle: 'Aromaterapia',
+    heroSubtitle: 'Puntea de armonie dintre două suflete-oglindă: om și animal.',
     nav: { home: 'Acasă', about: 'Despre mine', library: 'Bibliotecă', events: 'Evenimente', blog: 'Blog', ai: 'AI Chat', contact: 'Contact', carte: 'Carte' },
     login: 'Login', logout: 'Logout', cabinet: 'Cabinetul meu', menu: 'Meniu', closeMenu: 'Închide meniul', chooseLang: 'Alege limba',
     consult: 'Începe consultul',
@@ -36,6 +38,8 @@ export const UI = {
     },
   },
   en: {
+    heroTitle: 'Aromatherapy',
+    heroSubtitle: 'A bridge of harmony between people and animals.',
     nav: { home: 'Home', about: 'About me', library: 'Library', events: 'Events', blog: 'Blog', ai: 'AI Chat', contact: 'Contact', carte: 'Book' },
     login: 'Login', logout: 'Logout', cabinet: 'My account', menu: 'Menu', closeMenu: 'Close menu', chooseLang: 'Choose language',
     consult: 'Start consultation',
@@ -72,6 +76,8 @@ export const UI = {
     },
   },
   it: {
+    heroTitle: 'Aromaterapia',
+    heroSubtitle: 'Un ponte di armonia tra esseri umani e animali.',
     nav: { home: 'Home', about: 'Chi sono', library: 'Biblioteca', events: 'Eventi', blog: 'Blog', ai: 'AI Chat', contact: 'Contatti', carte: 'Libro' },
     login: 'Accedi', logout: 'Esci', cabinet: 'Il mio account', menu: 'Menu', closeMenu: 'Chiudi il menu', chooseLang: 'Scegli la lingua',
     consult: 'Inizia la consulenza',
